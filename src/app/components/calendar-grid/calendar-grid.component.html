@@ -1,0 +1,38 @@
+<div class="calendar-grid">
+      <div class="weekdays">
+        <div class="weekday">MON</div>
+        <div class="weekday">TUE</div>
+        <div class="weekday">WED</div>
+        <div class="weekday">THU</div>
+        <div class="weekday">FRI</div>
+        <div class="weekday weekend">SAT</div>
+        <div class="weekday weekend">SUN</div>
+      </div>
+      <div class="days">
+        <div *ngFor="let day of days" 
+             class="day-cell" 
+             [ngClass]="{
+               'other-month': !day.isCurrentMonth,
+               'weekend': isWeekend(day.date),
+               'today': day.isToday,
+               'selected-start': day.dateKey === startKey,
+               'selected-end': day.dateKey === endKey,
+               'in-range': isInRange(day.dateKey)
+             }"
+             (click)="onDayClick(day, $event)">
+          
+          <div class="day-header">
+            <span class="day-num">{{ day.dayNumber }}</span>
+            <div style="display: flex; gap: 4px;">
+              <span *ngIf="getHoliday(day.dateKey)" class="holiday-dot" [title]="getHoliday(day.dateKey)"></span>
+              <button class="add-task-btn" (click)="onOpenTask(day, $event)" title="Tasks">💬</button>
+            </div>
+          </div>
+
+          <div class="tasks-container" *ngIf="tasksMap[day.dateKey] && tasksMap[day.dateKey].length > 0" (click)="onOpenTask(day, $event)">
+             <app-task-badge *ngFor="let t of tasksMap[day.dateKey]" [priority]="t.priority" [title]="t.title"></app-task-badge>
+             <span *ngIf="tasksMap[day.dateKey].length > 3" style="font-size: 10px;">+</span>
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,25 @@
+.notes-container {
+      padding-top: 10px;
+    }
+    h3 { margin: 0; font-size: 0.65rem; color: #111; letter-spacing: 1px; font-weight: 700; text-transform: lowercase; }
+    .notepad {
+      width: 100%;
+      height: 200px;
+      margin-top: 5px;
+      font-family: inherit;
+      background: transparent;
+      /* Repeating linear gradient to make ruled lines */
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        #ccc 27px,
+        #ccc 28px
+      );
+      line-height: 28px;
+      border: none;
+      resize: none;
+      box-sizing: border-box;
+      outline: none;
+      color: #333;
+      padding-top: 2px;
+    }

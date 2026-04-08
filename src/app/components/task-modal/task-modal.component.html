@@ -1,0 +1,44 @@
+<div class="modal-backdrop" (click)="close.emit()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>Tasks for {{ selectedDate }}</h3>
+        
+        <div class="existing-tasks" *ngIf="existingTasks.length > 0">
+          <div *ngFor="let t of existingTasks" class="task-item">
+            <div>
+              <strong>{{t.title}}</strong> <span class="badge" [ngClass]="t.priority">{{t.priority}}</span>
+              <p *ngIf="t.description">{{t.description}}</p>
+            </div>
+            <button (click)="deleteTask(t.id)" class="delete-btn">&times;</button>
+          </div>
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="addTask()">
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" formControlName="title" placeholder="New Task" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea formControlName="description"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Priority</label>
+              <select formControlName="priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Reminder Email *</label>
+              <input type="email" formControlName="emailTo" placeholder="m@example.com" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="cancel" (click)="close.emit()">Close</button>
+            <button type="submit" [disabled]="taskForm.invalid" class="save">Add Task</button>
+          </div>
+        </form>
+      </div>
+    </div>

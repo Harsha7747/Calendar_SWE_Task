@@ -1,0 +1,40 @@
+<div class="calendar-wrapper">
+      <div class="hanger-hook"></div>
+      <div class="spiral-binding">
+        <div class="coil" *ngFor="let i of coils"></div>
+      </div>
+      
+      <div class="pages-container" [@pageFlip]="monthAnimationValue">
+        <div *ngFor="let page of pages; trackBy: trackByKey" class="calendar-page">
+          <div class="top-section">
+            <app-hero-image [monthIndex]="page.month" [year]="page.year"></app-hero-image>
+            <app-month-nav (prev)="prevMonth()" (next)="nextMonth()"></app-month-nav>
+          </div>
+          
+          <div class="bottom-section">
+            <div class="content-split">
+              <div class="notes-col">
+                <app-notes-panel [monthKey]="page.key" [label]="page.notesLabel"></app-notes-panel>
+              </div>
+              <div class="grid-col">
+                <app-calendar-grid 
+                  [days]="page.days" 
+                  [startKey]="selectionStart" 
+                  [endKey]="selectionEnd"
+                  [tasksMap]="tasksMap"
+                  (dayClicked)="handleDayClick($event)"
+                  (openTask)="openTaskModal($event)">
+                </app-calendar-grid>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <app-task-modal 
+        *ngIf="showTaskModal" 
+        [selectedDate]="activeTaskDate!" 
+        (close)="showTaskModal = false"
+        (tasksChanged)="refreshTasks()">
+      </app-task-modal>
+    </div>

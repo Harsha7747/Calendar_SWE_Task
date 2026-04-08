@@ -1,0 +1,9 @@
+<div class="notes-container">
+      <h3>notes</h3>
+      <textarea 
+        [(ngModel)]="notes" 
+        (ngModelChange)="saveNotes()"
+        class="notepad"
+        spellcheck="false">
+      </textarea>
+    </div>

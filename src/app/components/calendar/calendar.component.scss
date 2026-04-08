@@ -1,0 +1,110 @@
+.calendar-wrapper {
+      max-width: 700px;
+      margin: 60px auto;
+      background: white;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+      position: relative;
+      height: 900px; /* Fixed height so absolute children don't collapse */
+      perspective: 1500px;
+    }
+    .hanger-hook {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 25px;
+      background: #555;
+      z-index: 100;
+    }
+    .hanger-hook::after {
+      content: ''; position: absolute; top: -4px; left: -3px; width: 8px; height: 8px;
+      border-radius: 50%; background: #444;
+    }
+    .hanger-hook::before {
+      content: ''; position: absolute; bottom: -6px; left: -15px; width: 30px; height: 15px;
+      border: 2px solid transparent; border-bottom-color: #555; border-radius: 50%;
+    }
+    .spiral-binding {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 25px;
+      background: transparent;
+      z-index: 50;
+      display: flex;
+      justify-content: space-evenly;
+      padding-top: 5px;
+      pointer-events: none;
+    }
+    .coil {
+      width: 4px;
+      height: 25px;
+      background: linear-gradient(to right, #ccc, #888, #555, #222);
+      border-radius: 2px;
+      box-shadow: 2px 2px 2px rgba(0,0,0,0.5);
+      position: relative;
+      transform: translateY(-10px);
+    }
+    .pages-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .calendar-page {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      transform-origin: top center;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      box-shadow: inset 0 -20px 20px -20px rgba(0,0,0,0.1);
+    }
+    .top-section {
+      width: 100%;
+      height: 480px;
+      position: relative;
+    }
+    app-month-nav {
+      position: absolute;
+      top: 50%; width: 100%; transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .bottom-section {
+      width: 100%;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .content-split {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+      height: 100%;
+      padding: 0 10px;
+    }
+    .notes-col {
+      width: 25%;
+      flex-shrink: 0;
+    }
+    .grid-col {
+      width: 75%;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @media (max-width: 600px) {
+      .content-split {
+        flex-direction: column-reverse;
+      }
+      .notes-col { width: 100%; }
+      .grid-col { width: 100%; }
+      .top-section { height: 350px; }
+    }
